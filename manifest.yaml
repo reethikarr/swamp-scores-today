@@ -1,0 +1,16 @@
+manifestVersion: 1
+name: "@reethikarr/scores-today"
+version: "2026.12.29.1"
+description: "Today's scores for NFL, NBA, MLB, NHL or EPL from ESPN's public scoreboard. Read-only, no sign-in. Method: today."
+license: MIT
+repository: https://github.com/reethikarr/swamp-scores-today
+visibility: public
+models:
+  - scores_today.ts
+labels:
+  - sports
+  - espn
+  - scores
+additionalFiles:
+  - extensions/docs/scores-today/README.md
+  - extensions/docs/LICENSE
