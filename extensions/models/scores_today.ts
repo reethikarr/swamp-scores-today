@@ -10,13 +10,17 @@ const LEAGUES = {
   epl: "soccer/eng.1",
 } as const;
 
+/** Supported league keys. */
 export type League = keyof typeof LEAGUES;
 
+/** Map a league key to its ESPN API path segment. */
 export function leaguePath(league: League): string {
   return LEAGUES[league];
 }
 
+/** One team in a game: abbreviation, display name and score. */
 type Side = { abbr: string; name: string; score: number };
+/** A single game parsed from the ESPN scoreboard. */
 export type Game = {
   id: string;
   home: Side;
@@ -26,9 +30,11 @@ export type Game = {
   startsAt: string;
 };
 
+/** Untyped ESPN JSON payload. */
 // deno-lint-ignore no-explicit-any
 type Json = any;
 
+/** Convert an ESPN competitor object to a Side. */
 function side(c: Json): Side {
   return {
     abbr: String(c.team?.abbreviation ?? ""),
@@ -64,6 +70,7 @@ export function parseScoreboard(json: Json, team?: string): Game[] {
   );
 }
 
+/** The subset of the swamp method context this model uses. */
 type Context = {
   writeResource: (
     spec: string,
@@ -72,11 +79,13 @@ type Context = {
   ) => Promise<unknown>;
 };
 
+/** Swamp model: fetches today's ESPN scoreboard, one `game` resource per game. */
 export const model = {
   type: "@reethikarr/scores-today",
   version: "2026.12.29.1",
   globalArguments: z.object({}),
   resources: {
+    /** One game from today's scoreboard. */
     game: {
       description: "One game from today's scoreboard: teams, score, status",
       schema: z.object({
@@ -102,6 +111,7 @@ export const model = {
     },
   },
   methods: {
+    /** Fetch the scoreboard for a league and write one resource per game. */
     today: {
       description:
         "Fetch today's ESPN scoreboard for a league; write one resource per game",
